@@ -290,7 +290,6 @@ section h2{letter-spacing:-.01em}
 .more-btn{background:rgba(255,255,255,.07);transition:background .2s}.more-btn:hover{background:rgba(255,255,255,.13)}
 #map{border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 #map,.leaflet-container{background:#0d2036 repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 40px)}
-.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.92) saturate(.6)}
 .stop-btn{background:rgba(255,255,255,.07);transition:transform .2s,background .2s}.stop-btn:hover{transform:translateY(-2px)}
 .stop-btn.sel{background:linear-gradient(135deg,rgba(20,184,166,.5),rgba(13,148,136,.25));box-shadow:0 0 22px rgba(45,212,191,.3)}
 .bus{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
@@ -299,6 +298,16 @@ section h2{letter-spacing:-.01em}
 .warn{background:rgba(255,176,32,.14);border-radius:16px}
 .busy #refreshBtn{animation:pulse 1s infinite}
 .refresh{transition:background .2s}.refresh:hover{background:rgba(255,255,255,.18)}
+
+.tabs2{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);margin:4px 0 14px}
+.tabs2 button{flex:1;padding:10px 12px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--muted);transition:background .2s,color .2s,box-shadow .2s}
+.tabs2 button[aria-selected=true]{background:linear-gradient(135deg,#14b8a6,#0d9488);color:#fff;box-shadow:0 4px 16px rgba(20,184,166,.45)}
+.dir-sub{color:var(--muted);font-size:13px;margin:14px 2px 10px}
+details.notices{margin:10px 0;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.45);border-radius:14px;padding:2px 14px}
+details.notices summary{color:#fde68a;font-weight:700;font-size:14px;padding:11px 0;cursor:pointer}
+details.notices p,details.remarks p{color:#fde68a;font-size:13px;line-height:1.5;margin:4px 0 12px;overflow-wrap:anywhere}
+details.remarks p{color:var(--muted)}
+details.notices a,details.remarks a{color:#fff;font-weight:700}
 @media(max-width:560px){.bigtemp{font-size:92px}.bigtemp sup{font-size:32px;top:12px}.hero{min-height:280px}.orb{top:56px;right:20px;width:60px;height:60px}
   .leave .big{font-size:20px}.ring{width:72px;height:72px}.ring b{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -357,18 +366,7 @@ section h2{letter-spacing:-.01em}
     <div id="m45"><p class="loading">Loading buses…</p></div>
   </section>
 
-  <section id="eventsSec">
-    <div class="sec-head">
-      <div class="sec-ico" style="background:linear-gradient(135deg,#7c3aed,#db2777)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg></div>
-      <h2>Events this week</h2>
-    </div>
-    <div id="events"></div>
-    <p class="note">This list lives in <code>CONFIG.events</code> at the top of the script.
-      Edit it by hand, or browse the live calendar:
-      <a href="https://www.visitberlin.de/en/event-calendar-berlin?page=1&amp;tid=830" target="_blank" rel="noopener">visitBerlin event calendar &#8599;</a></p>
-  </section>
-
-  <footer>Weather: Open-Meteo · Trains &amp; buses: VBB via transport.rest · Map: OpenStreetMap / Leaflet<br>
+  <footer>Weather: Open-Meteo · Trains &amp; buses: VBB via transport.rest · Map: &copy; OpenStreetMap contributors, &copy; CARTO / Leaflet<br>
   Berlin Today — standalone single-file build</footer>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -382,14 +380,16 @@ const CONFIG = {
   walkMin: 8,        // minutes from your door to the station (used by the "leave" hint)
   switchHour: 13,    // before this hour the hint is for the way to work, after it for the way home
   alertDelayMin: 5,  // warn when a train is this many minutes late (or cancelled)
+  // Map tiles. CARTO dark tiles work from any page, including a file opened from disk.
+  // The public OpenStreetMap tile server blocks pages without a referrer (403), so avoid it here.
+  tileUrl: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  tileAttribution: "&copy; OpenStreetMap contributors &copy; CARTO",
   m45Stops: [
     { id: "900026206", name: "Königin-Elisabeth-Str.", short: "Königin-Elisabeth", lat: 52.518344, lon: 13.280295 },
     { id: "900022202", name: "Richard-Wagner-Platz",   short: "Richard-Wagner",    lat: 52.517157, lon: 13.307217 },
     { id: "900023101", name: "Ernst-Reuter-Platz",     short: "Ernst-Reuter",      lat: 52.511584, lon: 13.322580 },
     { id: "900023201", name: "Zoologischer Garten",    short: "Zoo",               lat: 52.506919, lon: 13.332711 }
   ],
-  /* Your events: { date:"2026-12-24", time:"19:30", title:"…", place:"…", price:"Free" } */
-  events: []
 };
 /* ====================================================== */
 
@@ -488,12 +488,9 @@ function renderHero(){
   const d = weather.daily;
   const stat = (v,l)=>'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>';
   $("#heroStats").innerHTML =
-    stat(Math.round(d.temperature_2m_min[0])+"° / "+Math.round(d.temperature_2m_max[0])+"°","Today")+
     stat(c.relative_humidity_2m+"%","Humidity")+
     stat(Math.round(c.wind_speed_10m)+" km/h","Wind")+
-    stat((d.precipitation_probability_max[0]??"–")+"%","Rain chance")+
-    stat(d.sunrise[0].slice(11,16),"Sunrise")+
-    stat(d.sunset[0].slice(11,16),"Sunset");
+    stat((d.precipitation_probability_max[0]??"–")+"%","Rain chance");
   $("#updated").textContent = "Updated "+fmtTime(now)+" · Open-Meteo, fetched from your browser";
 }
 
@@ -508,18 +505,28 @@ function alignHours(){
   } else h.scrollLeft = hoursState.left;
 }
 function sparkSvg(){
-  const t = weather.hourly.temperature_2m.slice(0,24), W=600, H=84, pad=10;
+  const t = weather.hourly.temperature_2m.slice(0,24), W=600, H=96, pad=12;
   const lo = Math.min(...t), hi = Math.max(...t), sp = Math.max(hi-lo,1);
   const X = i => pad+i*(W-2*pad)/23, Y = v => H-pad-(v-lo)/sp*(H-2*pad-16);
   let d = "M"+X(0)+","+Y(t[0]);
   for(let i=1;i<24;i++){ const mx=(X(i-1)+X(i))/2; d += " C"+mx+","+Y(t[i-1])+" "+mx+","+Y(t[i])+" "+X(i)+","+Y(t[i]); }
   const hr = berlinNow().getHours(), nx = X(hr), ny = Y(t[hr]);
+  const hm = z => +z.slice(11,13) + (+z.slice(14,16))/60;
+  const at = h => { const i = Math.min(Math.floor(h),23), f = h-i, a = t[i], b = t[Math.min(i+1,23)]; return a+(b-a)*f; };
+  const sunMark = (iso,arrow) => {
+    const h = hm(iso), x = X(h), y = Y(at(h)); let rays = "";
+    for(let k=0;k<8;k++){ const an = k*Math.PI/4; rays += '<line x1="'+(x+Math.cos(an)*9)+'" y1="'+(y+Math.sin(an)*9)+'" x2="'+(x+Math.cos(an)*13.5)+'" y2="'+(y+Math.sin(an)*13.5)+'"/>'; }
+    return '<g stroke="#fbbf24" stroke-width="2" stroke-linecap="round">'+rays+'</g>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="6" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>'+
+      '<text x="'+x+'" y="'+Math.min(y+31,H+6)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#fde68a">'+arrow+' '+iso.slice(11,16)+'</text>';
+  };
   return '<svg viewBox="0 0 '+W+' '+H+'" aria-label="Temperature over the day">'+
     '<defs><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
     '<linearGradient id="spl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#fef08a"/><stop offset="1" stop-color="#fdba74"/></linearGradient></defs>'+
     '<path d="'+d+' L'+X(23)+','+H+' L'+X(0)+','+H+' Z" fill="url(#spf)"/>'+
     '<path d="'+d+'" fill="none" stroke="url(#spl)" stroke-width="3.5" stroke-linecap="round"/>'+
     '<line x1="'+nx+'" x2="'+nx+'" y1="'+ny+'" y2="'+H+'" stroke="#ffd60a" stroke-opacity=".5" stroke-dasharray="3 4"/>'+
+    sunMark(weather.daily.sunrise[0],'\u2191')+sunMark(weather.daily.sunset[0],'\u2193')+
     '<circle cx="'+nx+'" cy="'+ny+'" r="9" fill="#ffd60a" fill-opacity=".25"/><circle cx="'+nx+'" cy="'+ny+'" r="5" fill="#ffd60a" stroke="#fff" stroke-width="2"/></svg>'+
     '<div class="lab"><span>00:00</span><span>Low '+Math.round(lo)+'\u00b0 / High '+Math.round(hi)+'\u00b0 today</span><span>23:00</span></div>';
 }
@@ -627,7 +634,7 @@ function renderForecast(){
 }
 
 /* ---------- commute trains (VBB) ---------- */
-let showLater = false, commuteData = null;
+let showLater = false, commuteData = null, commuteTab = null;
 async function fetchJourneys(from,to){
   const j = await DATA.journeys(from,to);
   return (j.journeys||[]).map(jy=>{
@@ -665,9 +672,30 @@ function trainRow(t){
     '<div class="meta">'+meta+'</div></div>'+
     '<div class="in'+(m<=5&&!t.cancelled?" soon":"")+'">'+inTxt+'</div></div>';
 }
-function leaveHint(){
-  const toWork = berlinNow().getHours() < CONFIG.switchHour;
-  const list = toWork ? commuteData.out : commuteData.back;
+function currentDir(){ return commuteTab || (berlinNow().getHours() < CONFIG.switchHour ? "out" : "back"); }
+function cleanNotice(raw){
+  const m = /href\s*=\s*["']([^"']+)["']/i.exec(String(raw||""));
+  let href = m ? m[1].replace(/&amp;/g,"&") : "";
+  if(!/^https?:\/\//i.test(href)) href = "";
+  const text = String(raw||"").replace(/<[^>]*>/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">")
+    .replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&")
+    .replace(/\s+/g," ").replace(/\s*Mehr\s*>>\s*$/i,"").trim();
+  return {text:text, href:href};
+}
+function noticeP(raw){
+  const c = cleanNotice(raw);
+  return "<p>"+esc(c.text)+(c.href ? ' <a href="'+esc(c.href)+'" target="_blank" rel="noopener">More</a>' : "")+"</p>";
+}
+function noticesHtml(list){
+  const seen = new Set(), out = [];
+  list.forEach(raw=>{ const c = cleanNotice(raw); if(c.text && !seen.has(c.text)){ seen.add(c.text); out.push(raw); } });
+  if(!out.length) return "";
+  return '<details class="notices"><summary>&#9888; '+out.length+' service notice'+(out.length>1?"s":"")+' from VBB</summary>'+
+    out.slice(0,6).map(noticeP).join("")+'</details>';
+}
+function leaveHint(dir){
+  const toWork = dir === "out";
+  const list = commuteData[dir];
   const dest = toWork ? CONFIG.work.name : CONFIG.home.name;
   const t = list.find(x=>!x.cancelled && minsUntil(x.dep) >= CONFIG.walkMin);
   if(!t) return '<div class="leave none"><div class="big">No catchable train found</div>'+
@@ -681,38 +709,31 @@ function leaveHint(){
     '<div class="small">'+esc(t.line)+' at '+fmtTime(t.dep)+lateTxt+' to '+esc(dest)+
     ', arriving '+fmtTime(t.arr)+'. Based on a '+CONFIG.walkMin+' min walk to the station.</div></div></div>';
 }
-function trainAlerts(){
+function trainAlerts(dir){
   const out = [];
-  [["To work",commuteData.out],["Back home",commuteData.back]].forEach(([name,list])=>{
-    list.slice(0,4).forEach(t=>{
-      if(t.cancelled) out.push(name+": the "+t.line+" at "+fmtTime(t.plannedDep||t.dep)+" is cancelled.");
-      else if(t.delay >= CONFIG.alertDelayMin*60)
-        out.push(name+": the "+t.line+" at "+fmtTime(t.plannedDep||t.dep)+" is "+Math.round(t.delay/60)+" min late.");
-    });
+  commuteData[dir].slice(0,4).forEach(t=>{
+    if(t.cancelled) out.push("The "+t.line+" at "+fmtTime(t.plannedDep||t.dep)+" is cancelled.");
+    else if(t.delay >= CONFIG.alertDelayMin*60)
+      out.push("The "+t.line+" at "+fmtTime(t.plannedDep||t.dep)+" is "+Math.round(t.delay/60)+" min late.");
   });
   return out;
 }
 function renderCommute(){
   if(!commuteData) return;
-  const n = showLater ? 10 : 4;
-  const warnings = [...new Set([...commuteData.out,...commuteData.back]
-    .flatMap(t=>t.warnings))].slice(0,3);
-  let html = leaveHint();
-  const al = trainAlerts();
+  const dir = currentDir(), toWork = dir === "out", list = commuteData[dir], n = showLater ? 10 : 4;
+  const from = toWork ? CONFIG.home.name : CONFIG.work.name, to = toWork ? CONFIG.work.name : CONFIG.home.name;
+  let html = '<div class="tabs2" role="tablist" aria-label="Direction">'+
+    '<button type="button" role="tab" data-dir="out" aria-selected="'+toWork+'">To work</button>'+
+    '<button type="button" role="tab" data-dir="back" aria-selected="'+!toWork+'">Back home</button></div>';
+  html += leaveHint(dir);
+  const al = trainAlerts(dir);
   if(al.length) html += '<div class="alerts">'+al.map(a=>'<div class="warn">&#9888; '+esc(a)+'</div>').join("")+'</div>';
-  if(warnings.length)
-    html += '<div class="warn">&#9888; '+warnings.map(esc).join("<br>&#9888; ")+'</div>';
-  html += '<div class="dir-title"><span class="arrow">→</span> To work · '+
-    esc(CONFIG.home.name)+' → '+esc(CONFIG.work.name)+'</div>';
-  html += commuteData.out.length ? commuteData.out.slice(0,n).map(trainRow).join("")
-    : '<p class="loading">No trains found right now.</p>';
-  html += '<div class="dir-title"><span class="arrow">→</span> Back home · '+
-    esc(CONFIG.work.name)+' → '+esc(CONFIG.home.name)+'</div>';
-  html += commuteData.back.length ? commuteData.back.slice(0,n).map(trainRow).join("")
-    : '<p class="loading">No trains found right now.</p>';
-  html += '<button class="more-btn" id="laterBtn" type="button">'+
-    (showLater ? "Show fewer trains" : "Later trains")+'</button>';
+  html += noticesHtml([...commuteData.out,...commuteData.back].flatMap(t=>t.warnings));
+  html += '<div class="dir-sub">'+esc(from)+' &rarr; '+esc(to)+'</div>';
+  html += list.length ? list.slice(0,n).map(trainRow).join("") : '<p class="loading">No trains found right now.</p>';
+  html += '<button class="more-btn" id="laterBtn" type="button">'+(showLater ? "Show fewer trains" : "Later trains")+'</button>';
   $("#commute").innerHTML = html;
+  document.querySelectorAll("#commute [data-dir]").forEach(b=>b.addEventListener("click",()=>{ commuteTab = b.dataset.dir; showLater = false; renderCommute(); }));
   $("#laterBtn").addEventListener("click",()=>{ showLater=!showLater; renderCommute(); });
 }
 async function loadCommute(){
@@ -735,8 +756,8 @@ function initMap(){
     b.addEventListener("click",()=>selectStop(+b.dataset.stop)));
   if(window.L && !map){
     map = L.map("map",{scrollWheelZoom:false});
-    if(DATA.tiles) L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      {attribution:"\u00a9 OpenStreetMap contributors",maxZoom:18}).addTo(map);
+    if(DATA.tiles) L.tileLayer(CONFIG.tileUrl,
+      {attribution:CONFIG.tileAttribution,subdomains:"abcd",maxZoom:19}).addTo(map);
     markers = CONFIG.m45Stops.map((s,i)=>{
       const mk = L.circleMarker([s.lat,s.lon],
         {radius:i===selStop?11:8,color:"#fff",weight:2,
@@ -806,38 +827,8 @@ function renderM45(stop,deps){
   const remarks = [...new Set(deps.flatMap(d=>d.remarks))];
   if(remarks.length)
     html += '<details class="remarks"><summary>▶ Disruption notices ('+remarks.length+
-      ')</summary>'+remarks.map(t=>"<p>"+esc(t)+"</p>").join("")+"</details>";
+      ')</summary>'+remarks.map(noticeP).join("")+"</details>";
   $("#m45").innerHTML = html;
-}
-
-/* ---------- events (from CONFIG) ---------- */
-function renderEvents(){
-  const today = berlinNow(); today.setHours(0,0,0,0);
-  const upcoming = CONFIG.events
-    .filter(e=>new Date(e.date+"T23:59:59")>=today)
-    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
-    .slice(0,16);
-  if(!upcoming.length){
-    $("#events").innerHTML = '<p class="loading">No events in your list yet — '+
-      'add them in <code>CONFIG.events</code>, or check the calendar below.</p>';
-    return;
-  }
-  let html = "", lastDate = "";
-  upcoming.forEach(e=>{
-    if(e.date!==lastDate){
-      lastDate = e.date;
-      const d = new Date(e.date+"T12:00:00");
-      const label = new Intl.DateTimeFormat("en-GB",
-        {weekday:"long",day:"numeric",month:"long"}).format(d);
-      const count = upcoming.filter(x=>x.date===e.date).length;
-      html += '<div class="ev-day"><span class="ev-day-head">'+esc(label)+
-        ' · '+count+' event'+(count>1?"s":"")+'</span></div>';
-    }
-    html += '<div class="event"><div class="et">'+esc(e.title)+'</div>'+
-      '<div class="em">'+esc(e.time||"")+(e.place?" · "+esc(e.place):"")+
-      (e.price?' · <span class="price">'+esc(e.price)+'</span>':"")+'</div></div>';
-  });
-  $("#events").innerHTML = html;
 }
 
 /* ---------- refresh: button, pull-to-refresh (top only), timer ---------- */
@@ -902,7 +893,6 @@ setInterval(refreshAll,10*60*1000);
 $("#heroDate").textContent = new Intl.DateTimeFormat("en-GB",
   {weekday:"long",day:"numeric",month:"long",timeZone:TZ}).format(new Date())+" · Berlin";
 initMap();
-renderEvents();
 refreshAll();
 </script>
 </body>
